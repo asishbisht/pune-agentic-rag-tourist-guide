@@ -1,0 +1,21 @@
+
+# Agentic workflow and LLM framework
+langchain
+langgraph
+
+# Google Gemini integration
+langchain-google-genai
+
+# Vector database and integration
+chromadb
+langchain-chroma
+
+# User interface
+streamlit
+
+# Environment variables and API communication
+python-dotenv
+requests
+
+# Document processing
+pypdf
