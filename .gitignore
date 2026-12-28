@@ -1,13 +1,12 @@
 
 # Python virtual environments
 venv/
+venv311/
 .venv/
 
 # Environment variables and secrets
 .env
 .env.*
-
-# Allow the example template
 !.env.example
 
 # Python cache
@@ -17,3 +16,13 @@ __pycache__/
 # Testing and development
 .pytest_cache/
 .vscode/
+
+# Generated vector database
+data/chroma_db/
+
+# Logs and temporary files
+*.log
+.DS_Store
+
+# Generated vector database
+data/chroma_db/
