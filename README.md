@@ -32,6 +32,10 @@ The project is designed around Pune tourism, with a tourism dataset that current
 
 ## 🧠 System architecture
 
+<p align="center"><img src="docs/architecture.svg" alt="Pune Tourist Explorer architecture diagram" width="100%"></p>
+
+The diagram above shows the main application flow and the data/services used by the agent. The Mermaid source below keeps the architecture editable in GitHub Markdown.
+
 ```mermaid
 flowchart TD
     U[User] --> UI[Streamlit Chat Interface]
