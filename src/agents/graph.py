@@ -1,4 +1,12 @@
+import os
+from dotenv import load_dotenv
+
+load_dotenv()
 import re
+import json
+import logging
+
+logger = logging.getLogger(__name__)
 
 from langchain_core.messages import (
     AnyMessage,
@@ -13,12 +21,6 @@ from src.agents.response_formatters import (
     format_generic
 )
 from typing import TypedDict, Annotated
-from langchain_core.messages import (
-    AnyMessage,
-    AIMessage,
-    ToolMessage,
-    SystemMessage
-)
 from langchain_google_genai import ChatGoogleGenerativeAI
 
 from langgraph.graph import StateGraph, START, END
@@ -35,8 +37,16 @@ class AgentState(TypedDict):
 
 
 # 2. Initialise Gemini and make our tools available
+api_key = os.getenv("GEMINI_API_KEY") or os.getenv("GOOGLE_API_KEY")
+
+if not api_key or api_key == "your_gemini_api_key_here":
+    raise RuntimeError(
+        "Gemini API key is missing. Check your .env file."
+    )
+
 llm = ChatGoogleGenerativeAI(
     model="gemini-3.5-flash-lite",
+    google_api_key=api_key,
     request_timeout=60,
     max_retries=0
 )
@@ -210,10 +220,7 @@ def assistant(state: AgentState):
                     state["messages"]
                 ):
 
-                    print(
-                        "\nRoute blocked: origin was not "
-                        "explicitly provided by the user."
-                    )
+                    logger.warning("Route blocked: origin was not explicitly provided by the user")
 
                     return {
                         "messages": [
@@ -234,7 +241,7 @@ def assistant(state: AgentState):
 
     except Exception as error:
 
-        print(f"\nGemini invocation failed: {error}")
+        logger.exception("Gemini invocation failed")
 
         return {
             "fallback_required": True
@@ -242,8 +249,6 @@ def assistant(state: AgentState):
 
 
 # 4. Convert available tool results into readable text
-
-import json
 
 
 def extract_tool_result(content):
@@ -339,11 +344,17 @@ def extract_tool_result(content):
 
 
 def format_fallback_response(messages):
-    """Format tool results into a readable fallback response."""
+    """Format tool results from the current user turn only."""
 
+    # Earlier tool outputs belong to earlier turns and must not be reused.
+    latest_human_index = max(
+        (index for index, message in enumerate(messages) if isinstance(message, HumanMessage)),
+        default=-1,
+    )
+    current_turn_messages = messages[latest_human_index + 1:]
     results = []
 
-    for message in messages:
+    for message in current_turn_messages:
 
         if not isinstance(message, ToolMessage):
             continue
@@ -356,12 +367,26 @@ def format_fallback_response(messages):
             data = result.get("data") or {}
 
             # Select the appropriate formatter from the registry.
-            formatter = FORMATTER_REGISTRY.get(
-                tool_name,
-                format_generic
-            )
+                        # Use specialized formatters only when their expected fields exist.
+            formatter = FORMATTER_REGISTRY.get(tool_name)
 
-            formatted_data = formatter(data)
+            if tool_name == "get_weather":
+                required_fields = {"city", "condition", "temperature_c"}
+            elif tool_name == "get_route":
+                required_fields = {
+                    "origin",
+                    "destination",
+                    "distance_km",
+                    "duration_minutes",
+                    "travel_mode",
+                }
+            else:
+                required_fields = set()
+
+            if formatter and required_fields.issubset(data.keys()):
+                formatted_data = formatter(data)
+            else:
+                formatted_data = format_generic(data)
 
             results.append(
                 f"[SUCCESS] {tool_name}\n{formatted_data}"

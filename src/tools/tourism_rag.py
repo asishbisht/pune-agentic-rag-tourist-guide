@@ -1,3 +1,6 @@
+import logging
+
+logger = logging.getLogger(__name__)
 
 from langchain.tools import tool
 
@@ -51,11 +54,14 @@ def search_tourism_knowledge(
             "results": results
         })
 
+
     except ValueError as error:
         return failure("invalid_input", str(error))
 
-    except Exception:
+    except Exception as error:
+        logger.exception("Tourism RAG retrieval failed")
+
         return failure(
             "retrieval_error",
-            "Tourism knowledge retrieval is temporarily unavailable."
+            f"Tourism retrieval failed: {type(error).__name__}: {error}"
         )

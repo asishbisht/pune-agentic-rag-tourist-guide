@@ -30,35 +30,45 @@ def mock_search_result(
     }
 
 
+class FakeModel:
+    def encode(self, *args, **kwargs):
+        return np.array([0.1, 0.2])
+
+
+class FakeCollection:
+    def __init__(self, response):
+        self.response = response
+        self.query_args = None
+
+    def count(self):
+        return 20
+
+    def query(self, **kwargs):
+        self.query_args = kwargs
+        return self.response
+
+
 def setup_mock_retrieval(monkeypatch, response):
-    """
-    Mock the embedding model and ChromaDB query.
-    """
-
+    """Inject fake model/store so tests do not require local data or downloads."""
+    fake_collection = FakeCollection(response)
+    monkeypatch.setattr(retriever, "get_collection", lambda: fake_collection)
+    monkeypatch.setattr(retriever, "get_embedding_model", lambda: FakeModel())
     monkeypatch.setattr(
-        retriever.model,
-        "encode",
-        lambda *args, **kwargs: np.array([0.1, 0.2])
+        retriever,
+        "get_destination_metadata",
+        lambda: [{"destination_name": "Ajanta Caves"},
+                 {"destination_name": "Mysore Palace (Mysuru Palace)"},
+                 {"destination_name": "Red Fort"}],
     )
-
-    monkeypatch.setattr(
-        retriever.collection,
-        "count",
-        lambda: 20
-    )
-
-    monkeypatch.setattr(
-        retriever.collection,
-        "query",
-        lambda **kwargs: response
-    )
+    return fake_collection
 
 
 # =====================================================
 # 1. DESTINATION DETECTION TESTS
 # =====================================================
 
-def test_detect_ajanta_caves():
+def test_detect_ajanta_caves(monkeypatch):
+    setup_mock_retrieval(monkeypatch, mock_search_result())
 
     result = retriever.detect_destination(
         "Tell me about Ajanta Caves"
@@ -67,7 +77,8 @@ def test_detect_ajanta_caves():
     assert result == "Ajanta Caves"
 
 
-def test_detect_mysore_palace_alias():
+def test_detect_mysore_palace_alias(monkeypatch):
+    setup_mock_retrieval(monkeypatch, mock_search_result())
 
     result = retriever.detect_destination(
         "Tell me about Mysuru Palace"
@@ -76,10 +87,11 @@ def test_detect_mysore_palace_alias():
     assert result == "Mysore Palace (Mysuru Palace)"
 
 
-def test_unknown_destination_returns_none():
+def test_unknown_destination_returns_none(monkeypatch):
+    setup_mock_retrieval(monkeypatch, mock_search_result())
 
     result = retriever.detect_destination(
-        "Tell me about Aga Khan Palace"
+        "Tell me about an imaginary monument"
     )
 
     assert result is None
@@ -116,23 +128,11 @@ def test_destination_filter_is_applied(monkeypatch):
 
         return mock_search_result()
 
-    monkeypatch.setattr(
-        retriever.model,
-        "encode",
-        lambda *args, **kwargs: np.array([0.1, 0.2])
-    )
-
-    monkeypatch.setattr(
-        retriever.collection,
-        "count",
-        lambda: 20
-    )
-
-    monkeypatch.setattr(
-        retriever.collection,
-        "query",
-        fake_query
-    )
+    fake_collection = FakeCollection(mock_search_result())
+    fake_collection.query = fake_query
+    monkeypatch.setattr(retriever, "get_collection", lambda: fake_collection)
+    monkeypatch.setattr(retriever, "get_embedding_model", lambda: FakeModel())
+    monkeypatch.setattr(retriever, "get_destination_metadata", lambda: [{"destination_name": "Ajanta Caves"}])
 
     retriever.retrieve_information(
         "Tell me about Ajanta Caves"
@@ -170,23 +170,11 @@ def test_generic_query_does_not_force_destination_filter(
 
         return mock_search_result()
 
-    monkeypatch.setattr(
-        retriever.model,
-        "encode",
-        lambda *args, **kwargs: np.array([0.1, 0.2])
-    )
-
-    monkeypatch.setattr(
-        retriever.collection,
-        "count",
-        lambda: 20
-    )
-
-    monkeypatch.setattr(
-        retriever.collection,
-        "query",
-        fake_query
-    )
+    fake_collection = FakeCollection(mock_search_result())
+    fake_collection.query = fake_query
+    monkeypatch.setattr(retriever, "get_collection", lambda: fake_collection)
+    monkeypatch.setattr(retriever, "get_embedding_model", lambda: FakeModel())
+    monkeypatch.setattr(retriever, "get_destination_metadata", lambda: [{"destination_name": "Ajanta Caves"}])
 
     retriever.retrieve_information(
         "Tell me about ancient Indian architecture"

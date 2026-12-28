@@ -7,7 +7,7 @@ from dotenv import load_dotenv
 from langchain_core.tools import tool
 from src.tools.tool_result import success, failure
 
-load_dotenv(override=True)
+load_dotenv()
 
 
 @tool

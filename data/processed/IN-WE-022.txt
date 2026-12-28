@@ -1,0 +1,20 @@
+DESTINATION: Aga Khan Palace
+DESTINATION_ID: IN-WE-022
+REGION: WEST
+STATE_UT: Maharashtra
+DISTRICT_OR_AREA: Pune
+DESTINATION_TYPE: Historic palace and freedom movement memorial
+KNOWLEDGE_TOPICS: Indian freedom struggle; Quit India Movement; Mahatma Gandhi; Kasturba Gandhi; Mahadev Desai; palace architecture
+SOURCE_ORGANIZATION: Pune District Administration, Government of Maharashtra
+SOURCE_URL: https://pune.gov.in/en/tourist-place/aagakhan-palace/
+SOURCE_ACCESSED: 2026-12-28
+SOURCE_CONFIDENCE: High
+
+SOURCE-GROUNDED SUMMARY
+Aga Khan Palace is a historic landmark in Pune associated with India's freedom struggle. The Pune District Government states that the British used the palace to detain Mahatma Gandhi, Kasturba Gandhi and Mahadev Desai during the Quit India Movement. Kasturba Gandhi and Mahadev Desai died while held there, and memorials were later established in their memory. The site is now associated with the Gandhi National Memorial Society and serves as a place of historical remembrance.
+
+SOURCE EVIDENCE NOTE
+Pune District Government tourism page; documented connection with the Quit India Movement and memorials.
+
+VERIFICATION NOTES
+Current museum access, visiting hours, entry fees and photography rules should be verified separately.

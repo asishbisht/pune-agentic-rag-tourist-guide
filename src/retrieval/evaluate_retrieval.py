@@ -1,5 +1,5 @@
 
-from retriever import retrieve_information
+from src.retrieval.retriever import retrieve_information
 
 
 # =====================================================

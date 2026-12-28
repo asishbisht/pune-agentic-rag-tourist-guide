@@ -1,0 +1,20 @@
+DESTINATION: Shaniwar Wada
+DESTINATION_ID: IN-WE-021
+REGION: WEST
+STATE_UT: Maharashtra
+DISTRICT_OR_AREA: Pune
+DESTINATION_TYPE: Historic Peshwa palace and fortification
+KNOWLEDGE_TOPICS: Peshwa history; Bajirao I; Maratha administration; palace architecture; 1828 fire
+SOURCE_ORGANIZATION: Pune District Administration, Government of Maharashtra
+SOURCE_URL: https://pune.gov.in/en/tourist-place/shaniwarwada/
+SOURCE_ACCESSED: 2026-12-28
+SOURCE_CONFIDENCE: High
+
+SOURCE-GROUNDED SUMMARY
+Shaniwar Wada is a historic palace complex in Pune associated with the Peshwas of the Maratha Empire. The Pune District Government identifies Bajirao I as its builder and records 1736 as the construction year. It served as the Peshwas' headquarters and became an important symbol of Pune's cultural and political history. The government page identifies the main entrance as Delhi Darwaja and mentions other gates, palace sections and a fountain. A fire in 1828 destroyed much of the palace, leaving its fortified walls and gates among the surviving features.
+
+SOURCE EVIDENCE NOTE
+Pune District Government tourism page; historical identity, Peshwa association, gates and fire.
+
+VERIFICATION NOTES
+Current visiting hours, entry fees, light-and-sound show schedule and access conditions should be verified separately before publishing.

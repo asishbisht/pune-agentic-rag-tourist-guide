@@ -1,5 +1,6 @@
 
 import os
+from datetime import datetime, timezone
 import requests
 
 from dotenv import load_dotenv
@@ -7,13 +8,17 @@ from langchain_core.tools import tool
 from src.tools.tool_result import success, failure
 
 # Load API keys from .env
-load_dotenv(override=True)
+load_dotenv()
 
 
 @tool
 def get_weather(city: str) -> str:
     """Get current weather conditions for a city in India."""
 
+    if not isinstance(city, str) or not city.strip():
+        return failure("invalid_city", "Please provide a valid city name.")
+
+    city = city.strip()
     api_key = os.getenv("OPENWEATHER_API_KEY")
 
     if not api_key:
@@ -42,7 +47,8 @@ def get_weather(city: str) -> str:
             "temperature_c": data["main"]["temp"],
             "feels_like_c": data["main"]["feels_like"],
             "humidity_percent": data["main"]["humidity"],
-            "wind_speed_mps": data["wind"]["speed"]
+            "wind_speed_mps": data["wind"]["speed"],
+            "observed_at_utc": datetime.now(timezone.utc).isoformat(timespec="seconds")
         }
 
         return success(weather_data)

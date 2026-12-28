@@ -1,48 +1,148 @@
 
-from ingest import load_all_documents
+from src.retrieval.ingest import load_all_documents
 
 
-# Initial chunking configuration
-CHUNK_SIZE = 1200
+# Chunking configuration
+CHUNK_SIZE = 2500
 CHUNK_OVERLAP = 200
+MIN_CHUNK_SIZE = 300
 
 
-# 1. Divide one document into smaller chunks
+# 1. Find a readable boundary near the target end
+def find_boundary(text, start, target_end):
+
+    # Prefer paragraph breaks
+    boundary = text.rfind(
+        "\n\n",
+        start + int(CHUNK_SIZE * 0.5),
+        target_end
+    )
+
+    if boundary != -1:
+        return boundary
+
+    # Next, prefer single line breaks
+    boundary = text.rfind(
+        "\n",
+        start + int(CHUNK_SIZE * 0.5),
+        target_end
+    )
+
+    if boundary != -1:
+        return boundary
+
+    # Next, prefer sentence endings
+    for punctuation in [". ", "? ", "! "]:
+        boundary = text.rfind(
+            punctuation,
+            start + int(CHUNK_SIZE * 0.5),
+            target_end
+        )
+
+        if boundary != -1:
+            return boundary + 1
+
+    # Finally, prefer a space to avoid splitting words
+    boundary = text.rfind(
+        " ",
+        start + int(CHUNK_SIZE * 0.5),
+        target_end
+    )
+
+    if boundary != -1:
+        return boundary
+
+    # Hard cut only if no readable boundary exists
+    return target_end
+
+
+# 2. Split one document into readable chunks
+
 def split_text(text):
 
+    text = text.strip()
+
+    # Short documents stay intact for better context
+    if len(text) <= CHUNK_SIZE:
+        return [text]
+
+    paragraphs = [
+        paragraph.strip()
+        for paragraph in text.split("\n\n")
+        if paragraph.strip()
+    ]
+
     chunks = []
-    start = 0
-    text_length = len(text)
+    current_chunk = ""
 
-    while start < text_length:
+    for paragraph in paragraphs:
 
-        end = min(start + CHUNK_SIZE, text_length)
+        # If paragraph itself is too large, split it separately
+        if len(paragraph) > CHUNK_SIZE:
 
-        # Try to end at a paragraph or sentence boundary
-        if end < text_length:
-            boundary = text.rfind("\n", start + int(CHUNK_SIZE * 0.7), end)
+            if current_chunk:
+                chunks.append(current_chunk.strip())
+                current_chunk = ""
 
-            if boundary == -1:
-                boundary = text.rfind(". ", start + int(CHUNK_SIZE * 0.7), end)
+            start = 0
 
-            if boundary != -1:
-                end = boundary + 1
+            while start < len(paragraph):
 
-        chunk = text[start:end].strip()
+                end = min(start + CHUNK_SIZE, len(paragraph))
 
-        if chunk:
-            chunks.append(chunk)
+                if end < len(paragraph):
+                    boundary = paragraph.rfind(
+                        ". ",
+                        start + int(CHUNK_SIZE * 0.5),
+                        end
+                    )
 
-        if end >= text_length:
-            break
+                    if boundary != -1:
+                        end = boundary + 1
+                    else:
+                        boundary = paragraph.rfind(
+                            " ",
+                            start + int(CHUNK_SIZE * 0.5),
+                            end
+                        )
 
-        # Move forward while retaining overlap
-        start = max(start + 1, end - CHUNK_OVERLAP)
+                        if boundary != -1:
+                            end = boundary
+
+                chunk = paragraph[start:end].strip()
+
+                if chunk:
+                    chunks.append(chunk)
+
+                if end >= len(paragraph):
+                    break
+
+                start = max(start + 1, end - CHUNK_OVERLAP)
+
+            continue
+
+        # Add paragraph to current chunk if it fits
+        if len(current_chunk) + len(paragraph) + 2 <= CHUNK_SIZE:
+
+            if current_chunk:
+                current_chunk += "\n\n" + paragraph
+            else:
+                current_chunk = paragraph
+
+        else:
+            if current_chunk:
+                chunks.append(current_chunk.strip())
+
+            current_chunk = paragraph
+
+    if current_chunk:
+        chunks.append(current_chunk.strip())
 
     return chunks
 
 
-# 2. Create chunks for all tourism documents
+
+# 3. Create chunks for all tourism documents
 def create_all_chunks(documents):
 
     all_chunks = []
@@ -71,7 +171,7 @@ def create_all_chunks(documents):
     return all_chunks
 
 
-# 3. Run the chunking pipeline
+# 4. Run the chunking pipeline
 if __name__ == "__main__":
 
     print("\nLoading tourism documents...")

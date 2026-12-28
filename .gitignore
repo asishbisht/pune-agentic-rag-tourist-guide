@@ -1,28 +1,25 @@
-
-# Python virtual environments
-venv/
-venv311/
-.venv/
-
-# Environment variables and secrets
+# Secrets
 .env
 .env.*
 !.env.example
 
-# Python cache
+# Python
 __pycache__/
 *.py[cod]
-
-# Testing and development
 .pytest_cache/
-.vscode/
+.venv/
+venv/
+venv311/
 
-# Generated vector database
+# Generated databases and model caches
 data/chroma_db/
+data/*.db
+data/**/*.db
 
-# Logs and temporary files
-*.log
+# Streamlit
+.streamlit/secrets.toml
+
+# OS / editor
 .DS_Store
-
-# Generated vector database
-data/chroma_db/
+Thumbs.db
+.vscode/

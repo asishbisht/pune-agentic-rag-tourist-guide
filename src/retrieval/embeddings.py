@@ -1,6 +1,5 @@
 
-from chunking import load_all_documents
-from chunking import create_all_chunks
+from src.retrieval.chunking import load_all_documents, create_all_chunks
 from sentence_transformers import SentenceTransformer
 
 

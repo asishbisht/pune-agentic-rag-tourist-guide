@@ -1,16 +1,12 @@
 
-from pathlib import Path
-
 import chromadb
 
-from chunking import load_all_documents, create_all_chunks
-from embeddings import generate_embeddings
+from src.retrieval.chunking import load_all_documents, create_all_chunks
+from src.retrieval.embeddings import generate_embeddings
+from src.utils.paths import CHROMA_DB_PATH
 
-
-# 1. Set the persistent database location
-PROJECT_ROOT = Path(__file__).resolve().parents[1]
-
-CHROMA_PATH = PROJECT_ROOT / "database" / "chroma_db"
+# The app and ingestion pipeline share one persistent vector-store path.
+CHROMA_PATH = CHROMA_DB_PATH
 
 COLLECTION_NAME = "india_tourism"
 
@@ -22,16 +18,15 @@ client = chromadb.PersistentClient(
 
 
 # 3. Create or reset the collection
-def create_collection():
+def create_collection(reset=False):
 
-    try:
-        client.delete_collection(
-            name=COLLECTION_NAME
-        )
-    except Exception:
-        pass
+    if reset:
+        try:
+            client.delete_collection(name=COLLECTION_NAME)
+        except chromadb.errors.NotFoundError:
+            pass
 
-    collection = client.create_collection(
+    collection = client.get_or_create_collection(
         name=COLLECTION_NAME,
         metadata={"hnsw:space": "cosine"}
     )
@@ -81,7 +76,7 @@ if __name__ == "__main__":
 
     print("\nCreating ChromaDB collection...")
 
-    collection = create_collection()
+    collection = create_collection(reset=True)
 
     print("\nStoring embeddings in ChromaDB...")
 

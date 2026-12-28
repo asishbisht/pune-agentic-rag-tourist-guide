@@ -1,10 +1,9 @@
 
-from pathlib import Path
 import re
+from src.utils.paths import PROCESSED_DOCUMENTS_DIR
 
-# 1. Project paths
-PROJECT_ROOT = Path(__file__).resolve().parents[1]
-PROCESSED_DIR = PROJECT_ROOT / "data" / "processed"
+# Documents live under the single project-root data directory.
+PROCESSED_DIR = PROCESSED_DOCUMENTS_DIR
 
 
 # 2. Clean document text
@@ -91,6 +90,19 @@ def load_all_documents():
                     document_id
                 )
 
+                continue
+
+            # Basic required-field validation prevents malformed records
+            # from silently entering the knowledge base.
+            required_fields = {
+                "DESTINATION": destination_name,
+                "REGION": region,
+                "STATE_UT": state,
+                "SOURCE_URL": source_url,
+            }
+            missing_fields = [key for key, value in required_fields.items() if not value]
+            if missing_fields:
+                print("MISSING REQUIRED METADATA:", file_path.name, "|", ", ".join(missing_fields))
                 continue
 
             # Store validated document

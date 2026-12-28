@@ -1,5 +1,5 @@
-from pathlib import Path
 import sqlite3
+from src.utils.paths import SQLITE_DB_PATH
 
 from langchain.tools import tool
 
@@ -10,9 +10,7 @@ from src.tools.tool_result import success, failure
 # 1. DATABASE CONFIGURATION
 # =====================================================
 
-PROJECT_ROOT = Path(__file__).resolve().parents[2]
-
-DATABASE_PATH = PROJECT_ROOT / "data" / "india_tourism.db"
+DATABASE_PATH = SQLITE_DB_PATH
 
 
 # =====================================================

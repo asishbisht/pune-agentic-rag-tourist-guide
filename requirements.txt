@@ -1,21 +1,10 @@
-
-# Agentic workflow and LLM framework
-langchain
-langgraph
-
-# Google Gemini integration
-langchain-google-genai
-
-# Vector database and integration
-chromadb
-langchain-chroma
-
-# User interface
-streamlit
-
-# Environment variables and API communication
-python-dotenv
-requests
-
-# Document processing
-pypdf
+# Tested runtime stack (Python 3.11 recommended)
+langchain>=0.3,<1.0
+langgraph>=0.2,<1.0
+langchain-google-genai>=2.0,<3.0
+chromadb>=0.5,<2.0
+sentence-transformers>=3.0,<6.0
+streamlit>=1.40,<2.0
+python-dotenv>=1.0,<2.0
+requests>=2.31,<3.0
+pypdf>=5.0,<6.0

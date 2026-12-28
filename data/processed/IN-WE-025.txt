@@ -1,0 +1,20 @@
+DESTINATION: Parvati Hill
+DESTINATION_ID: IN-WE-025
+REGION: WEST
+STATE_UT: Maharashtra
+DISTRICT_OR_AREA: Pune
+DESTINATION_TYPE: Hilltop religious and scenic attraction
+KNOWLEDGE_TOPICS: Hilltop temples; city panorama; religious heritage; Pune sightseeing
+SOURCE_ORGANIZATION: Department of Tourism, Government of Maharashtra
+SOURCE_URL: https://maharashtratourism.gov.in/districts/pune/
+SOURCE_ACCESSED: 2026-12-28
+SOURCE_CONFIDENCE: High
+
+SOURCE-GROUNDED SUMMARY
+Parvati Hill is a hilltop attraction in Pune known for its temples and panoramic views of the city. Maharashtra Tourism lists Parvati among Pune's religious and cultural attractions and describes it as a peaceful hilltop visited by local residents and tourists. It can be included in heritage and sightseeing itineraries for visitors interested in religious sites and elevated city views.
+
+SOURCE EVIDENCE NOTE
+Maharashtra Tourism Pune district page; hilltop setting, temples and city-view context.
+
+VERIFICATION NOTES
+Specific temple histories, number of steps, opening hours, fees and accessibility details require additional source verification before being added to the knowledge base.

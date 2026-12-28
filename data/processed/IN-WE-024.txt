@@ -1,0 +1,20 @@
+DESTINATION: Lal Mahal
+DESTINATION_ID: IN-WE-024
+REGION: WEST
+STATE_UT: Maharashtra
+DISTRICT_OR_AREA: Pune
+DESTINATION_TYPE: Historic palace reconstruction and memorial
+KNOWLEDGE_TOPICS: Shahaji Bhosale; Jijabai; Shivaji Maharaj; childhood residence; Shaista Khan episode; Maratha history
+SOURCE_ORGANIZATION: Pune District Administration, Government of Maharashtra
+SOURCE_URL: https://pune.gov.in/en/tourist-place/lal-mahal/
+SOURCE_ACCESSED: 2026-12-28
+SOURCE_CONFIDENCE: High
+
+SOURCE-GROUNDED SUMMARY
+Lal Mahal, also known as the Red Palace, is a historic landmark in central Pune. The Pune District Government states that Shahaji Bhosale established the palace in 1630 for his wife Jijabai and their son Shivaji. Shivaji Maharaj spent several years there before his early military campaigns. The site is associated with the well-known episode involving Shivaji Maharaj and Shaista Khan in 1663. The original palace fell into ruins, and the present Lal Mahal is a reconstruction located in central Pune rather than an unchanged surviving original structure.
+
+SOURCE EVIDENCE NOTE
+Pune District Government tourism page; establishment, historical association and reconstruction status.
+
+VERIFICATION NOTES
+Current opening hours, entry fees, exhibitions and access conditions should be verified separately.

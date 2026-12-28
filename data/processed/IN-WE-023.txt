@@ -1,0 +1,20 @@
+DESTINATION: Sinhagad Fort
+DESTINATION_ID: IN-WE-023
+REGION: WEST
+STATE_UT: Maharashtra
+DISTRICT_OR_AREA: Pune
+DESTINATION_TYPE: Historic hill fort and trekking destination
+KNOWLEDGE_TOPICS: Kondhana; Maratha history; Battle of Sinhagad 1670; Tanaji Malusare; fortification; trekking
+SOURCE_ORGANIZATION: Department of Tourism, Government of Maharashtra
+SOURCE_URL: https://maharashtratourism.gov.in/fort/sinhagad/
+SOURCE_ACCESSED: 2026-12-28
+SOURCE_CONFIDENCE: High
+
+SOURCE-GROUNDED SUMMARY
+Sinhagad Fort is a historic hill fort in the Sahyadri range, approximately 35 kilometres southwest of Pune. Maharashtra Tourism identifies its earlier name as Kondhana and highlights the Battle of Sinhagad in 1670 as a major event in its history. The battle is associated with Tanaji Malusare and the Maratha effort to regain the fort. The fort includes defensive walls, bastions and two principal gates known as Pune Darwaza and Kalyan Darwaza. It is also a popular destination for trekking, historical exploration and panoramic views of the surrounding hills.
+
+SOURCE EVIDENCE NOTE
+Maharashtra Tourism official fort page; historical context, fort features and visitor trekking context.
+
+VERIFICATION NOTES
+Trekking route conditions, road access, vehicle restrictions, weather and current fees may change. Verify before recommending a visit.

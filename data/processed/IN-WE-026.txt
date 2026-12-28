@@ -1,0 +1,20 @@
+DESTINATION: Pataleshwar Cave Temple
+DESTINATION_ID: IN-WE-026
+REGION: WEST
+STATE_UT: Maharashtra
+DISTRICT_OR_AREA: Pune
+DESTINATION_TYPE: Rock-cut Hindu cave temple
+KNOWLEDGE_TOPICS: Lord Shiva; rock-cut architecture; cave temple; Pune heritage; religious history
+SOURCE_ORGANIZATION: Department of Tourism, Government of Maharashtra
+SOURCE_URL: https://maharashtratourism.gov.in/districts/pune/
+SOURCE_ACCESSED: 2026-12-28
+SOURCE_CONFIDENCE: High
+
+SOURCE-GROUNDED SUMMARY
+Pataleshwar Cave Temple is a historic rock-cut temple in Pune dedicated to Lord Shiva. Maharashtra Tourism lists the temple among Pune's attractions and describes it as a cave temple with historical and architectural significance. The site is part of Pune's heritage landscape and offers visitors an example of religious architecture created within a rock-cut setting.
+
+SOURCE EVIDENCE NOTE
+Maharashtra Tourism Pune district page; identification as a cave temple and heritage attraction.
+
+VERIFICATION NOTES
+Precise construction date, dynasty attribution, architectural details, current opening hours and entry fees require additional source verification before publishing.

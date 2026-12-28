@@ -20,25 +20,48 @@ MODEL_NAME = "sentence-transformers/all-MiniLM-L6-v2"
 
 
 # =====================================================
-# 2. LOAD CHROMADB
+# 2. LAZY LOAD CHROMADB AND EMBEDDING MODEL
 # =====================================================
 
-client = chromadb.PersistentClient(
-    path=str(CHROMA_PATH)
-)
-
-collection = client.get_collection(
-    name=COLLECTION_NAME
-)
+_client = None
+_collection = None
+_model = None
+_destination_metadata = None
 
 
-# =====================================================
-# 3. CACHE DESTINATION METADATA
-# =====================================================
+def get_collection():
+    """Open the persistent collection only when retrieval is requested."""
+    global _client, _collection, _destination_metadata
+    if _collection is None:
+        if not CHROMA_PATH.exists():
+            raise RuntimeError(
+                f"Tourism vector store is missing at {CHROMA_PATH}. "
+                "Build it with: python -m src.retrieval.vector_store"
+            )
+        _client = chromadb.PersistentClient(path=str(CHROMA_PATH))
+        try:
+            _collection = _client.get_collection(name=COLLECTION_NAME)
+        except Exception as exc:
+            raise RuntimeError(
+                f"ChromaDB collection '{COLLECTION_NAME}' is unavailable. "
+                "Build it with: python -m src.retrieval.vector_store"
+            ) from exc
+        _destination_metadata = _collection.get(include=["metadatas"])["metadatas"]
+    return _collection
 
-DESTINATION_METADATA = collection.get(
-    include=["metadatas"]
-)["metadatas"]
+
+def get_embedding_model():
+    """Load the embedding model on first use, not at module import."""
+    global _model
+    if _model is None:
+        print("Loading tourism embedding model on first retrieval...")
+        _model = SentenceTransformer(MODEL_NAME)
+    return _model
+
+
+def get_destination_metadata():
+    get_collection()
+    return _destination_metadata or []
 
 
 # =====================================================
@@ -73,7 +96,7 @@ def detect_destination(query):
 
     matches = set()
 
-    for metadata in DESTINATION_METADATA:
+    for metadata in get_destination_metadata():
 
         name = metadata.get("destination_name", "")
 
@@ -105,15 +128,6 @@ def detect_destination(query):
         return matches.pop()
 
     return None
-
-
-# =====================================================
-# 5. LOAD EMBEDDING MODEL
-# =====================================================
-
-print("\nLoading embedding model...")
-
-model = SentenceTransformer(MODEL_NAME)
 
 
 # =====================================================
@@ -288,7 +302,8 @@ def retrieve_information(
     # 2. CHECK DATABASE
     # -------------------------------------------------
 
-    total_records = collection.count()
+    active_collection = get_collection()
+    total_records = active_collection.count()
 
     if total_records == 0:
         return []
@@ -338,7 +353,7 @@ def retrieve_information(
     # 5. GENERATE QUERY EMBEDDING
     # -------------------------------------------------
 
-    query_embedding = model.encode(
+    query_embedding = get_embedding_model().encode(
         query,
         normalize_embeddings=True,
         convert_to_numpy=True
@@ -405,7 +420,7 @@ def retrieve_information(
     # 8. PERFORM SEMANTIC SEARCH
     # -------------------------------------------------
 
-    results = collection.query(
+    results = active_collection.query(
         **search_options
     )
 
